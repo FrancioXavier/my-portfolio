@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { getStackIconUrl } from "./stackIcons";
 
 interface StackChipProps {
   name: string;
@@ -9,38 +10,6 @@ interface StackChipProps {
   inspectLabel?: string;
 }
 
-function getIconUrl(name: string, icon?: string) {
-  const slug = icon || name.toLowerCase().replace(/\./g, "dot").replace(/\s+/g, "");
-  const mapping: Record<string, string> = {
-    nodedotjs: "nodejs",
-    nextdotjs: "nextjs",
-    vuedotjs: "vuejs",
-    googlecloud: "googlecloud",
-    amazonwebservices: "amazonwebservices",
-    linux: "linux",
-    github: "github",
-    githubactions: "github",
-    golang: "go",
-    typescript: "typescript",
-    postgresql: "postgresql",
-    mysql: "mysql",
-    redis: "redis",
-    docker: "docker",
-    laravel: "laravel",
-    cloudflare: "cloudflare",
-    aws: "amazonwebservices",
-    gcp: "googlecloud",
-    react: "react",
-    tailwindcss: "tailwindcss",
-    mongodb: "mongodb",
-    nginx: "nginx",
-    kubernetes: "kubernetes",
-    grafana: "grafana",
-    prometheus: "prometheus",
-  };
-  return `https://api.iconify.design/devicon:${mapping[slug] || slug}.svg`;
-}
-
 export function StackChip({
   name,
   icon,
@@ -49,13 +18,15 @@ export function StackChip({
   onInspect,
   inspectLabel,
 }: StackChipProps) {
+  const iconUrl = getStackIconUrl(name, icon);
+
   if (years === undefined) {
     return (
       <div className="group relative font-mono inline-flex items-center gap-2 py-2 px-3 bg-surface/50 border border-border/60 text-muted clip-chip transition-all duration-300 hover:text-fg hover:border-accent hover:-translate-y-0.5 hover:bg-surface backdrop-blur-sm">
-        {name && (
+        {iconUrl && (
           <div className="w-4 h-4 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
             <Image
-              src={getIconUrl(name, icon)}
+              src={iconUrl}
               alt={`${name} icon`}
               width={16}
               height={16}
@@ -102,10 +73,10 @@ export function StackChip({
       )}
 
       <div className="relative z-10 flex items-center gap-3 px-4 sm:px-5 pt-8">
-        {name && (
+        {iconUrl && (
           <div className="w-7 h-7 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-[-4deg]">
             <Image
-              src={getIconUrl(name, icon)}
+              src={iconUrl}
               alt={`${name} icon`}
               width={28}
               height={28}
