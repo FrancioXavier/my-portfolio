@@ -27,10 +27,11 @@ export function Navbar() {
 
   const navIds = ["stacks", "experience", "projects", "contact"] as const;
 
+  // SVGs servidos localmente (public/icons/social), ver scripts/sync-stack-icons.mjs
   const socialIconConfigs = {
-    GH: "simple-icons:github",
-    LI: "logos:linkedin-icon",
-    EM: "logos:google-gmail",
+    GH: "/icons/social/github.svg",
+    LI: "/icons/social/linkedin.svg",
+    EM: "/icons/social/gmail.svg",
   };
 
   return (
@@ -87,7 +88,7 @@ export function Navbar() {
           {/* Social icons */}
           <div className="hidden sm:flex items-center gap-1 border-r border-border pr-4 mr-1">
             {profile.social.map((item) => {
-              const iconName =
+              const iconSrc =
                 socialIconConfigs[item.icon as keyof typeof socialIconConfigs];
               return (
                 <a
@@ -99,10 +100,10 @@ export function Navbar() {
                   aria-label={item.label}
                   title={item.label}
                 >
-                  {iconName && (
+                  {iconSrc && (
                     <div className="relative w-4 h-4 transition-all duration-300">
                       <Image
-                        src={`https://api.iconify.design/${iconName}.svg`}
+                        src={iconSrc}
                         alt={`${item.label} icon`}
                         width={16}
                         height={16}
